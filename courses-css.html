@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course: CSS Styling | LearnHub</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body { margin:0; font-family:"Segoe UI", Tahoma, Geneva, Verdana, sans-serif; background:#f9fafb; color:#333; line-height:1.6; }
+header { background: linear-gradient(135deg,#4f46e5,#9333ea); color:white; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:1.4rem; }
+nav { display:flex; gap:20px; }
+nav a { color:white; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+.container { max-width:900px; margin:30px auto; padding:20px; background:white; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+h2 { color:#4f46e5; }
+.lesson { margin-bottom:30px; padding:15px; border:1px solid #e5e7eb; border-radius:8px; transition:background 0.3s; }
+.lesson button { padding:8px 14px; border:none; border-radius:6px; background:#4f46e5; color:white; cursor:pointer; }
+.lesson button:hover { background:#9333ea; }
+.completed { background:#d1fae5; border-left:5px solid #10b981; }
+.progress-bar { background:#e5e7eb; border-radius:8px; height:14px; margin:20px 0; overflow:hidden; }
+.progress { height:100%; background:linear-gradient(to right,#4f46e5,#9333ea); width:0%; transition:width 0.5s ease; }
+pre { background:#f3f4f6; padding:10px; border-radius:6px; overflow-x:auto; }
+.result { margin-top:15px; font-weight:bold; }
+.video { margin:20px 0; text-align:center; }
+.drag-pool { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+.code-block { padding:10px 15px; background:#4f46e5; color:white; border-radius:6px; cursor:grab; }
+.drop-area { min-height:120px; border:2px dashed #9333ea; border-radius:8px; padding:10px; margin-bottom:10px; background:#f3f4f6; }
+footer { text-align:center; padding:15px; margin-top:20px; font-size:0.9rem; color:#666; }
+@media (max-width:600px){ header{ flex-direction:column; text-align:center; } nav{ margin-top:10px; } }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1><i class="fa-solid fa-paintbrush"></i> CSS Styling</h1>
+<nav>
+<a href="dashboard.html">Dashboard</a>
+<a href="index.html">Home</a>
+<a href="profile.html">Profile</a>
+<a href="login.html">Logout</a>
+</nav>
+</header>
+
+<div class="container">
+
+<h2><i class="fa-solid fa-book"></i> Lessons & Exercises</h2>
+<div class="progress-bar"><div class="progress" id="progress"></div></div>
+<p id="progress-text">Progress: 0%</p>
+
+<!-- Lesson 1 -->
+<div class="lesson" id="lesson1">
+<h3>Lesson 1: Introduction to CSS</h3>
+<pre>
+body {
+  background-color: #f9fafb;
+  color: #333;
+}
+</pre>
+
+<div class="video">
+<iframe width="560" height="315"
+src="https://www.youtube-nocookie.com/embed/yfoY53QXEnI?rel=0"
+title="CSS Intro"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+
+<button onclick="completeLesson(1)">Mark Complete</button>
+</div>
+
+<!-- Lesson 2 -->
+<div class="lesson" id="lesson2">
+<h3>Lesson 2: Selectors & Properties</h3>
+
+<div class="video">
+<iframe width="560" height="315"
+src="https://www.youtube-nocookie.com/embed/1PnVor36_40?rel=0"
+title="CSS Selectors"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+
+<button onclick="completeLesson(2)">Mark Complete</button>
+</div>
+
+<!-- Lesson 3 -->
+<div class="lesson" id="lesson3">
+<h3>Lesson 3: CSS Box Model</h3>
+
+<div class="drag-pool">
+<div class="code-block" draggable="true" id="b1">content</div>
+<div class="code-block" draggable="true" id="b2">padding</div>
+<div class="code-block" draggable="true" id="b3">border</div>
+<div class="code-block" draggable="true" id="b4">margin</div>
+</div>
+
+<div class="drop-area" id="dropArea3">Drop blocks here</div>
+<button onclick="checkDragLesson3()">Check Answer</button>
+<p id="dragResult3"></p>
+<button onclick="completeLesson(3)">Mark Complete</button>
+</div>
+
+<!-- Lesson 4 -->
+<div class="lesson" id="lesson4">
+<h3>Lesson 4: Colors & Backgrounds</h3>
+
+<div class="video">
+<iframe width="560" height="315"
+src="https://www.youtube-nocookie.com/embed/S2VZFYz3QYU?rel=0"
+title="CSS Colors"
+frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+allowfullscreen>
+</iframe>
+</div>
+
+<button onclick="completeLesson(4)">Mark Complete</button>
+</div>
+
+<!-- Lesson 5 Quiz -->
+<div class="lesson" id="lesson5">
+<h3>Lesson 5: Quiz</h3>
+
+<form name="quizForm">
+<p>1. Which property changes text color?</p>
+<label><input type="radio" name="q1" value="color"> color</label><br>
+<label><input type="radio" name="q1" value="background"> background</label>
+
+<p>2. Which property adds space outside element?</p>
+<label><input type="radio" name="q2" value="margin"> margin</label><br>
+<label><input type="radio" name="q2" value="padding"> padding</label><br><br>
+
+<button type="button" onclick="checkQuiz()">Submit Quiz</button>
+</form>
+
+<p class="result" id="quizResult"></p>
+<button onclick="completeLesson(5)">Mark Complete</button>
+</div>
+
+</div>
+
+ 
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+const totalLessons = 5;
+let completedLessons = JSON.parse(localStorage.getItem("completedCSS")) || [];
+
+window.updateProgress = function(){
+const percent = Math.round((completedLessons.length / totalLessons) * 100);
+document.getElementById("progress").style.width = percent + "%";
+document.getElementById("progress-text").textContent = "Progress: " + percent + "%";
+
+document.querySelectorAll(".lesson").forEach((div,index)=>{
+if(completedLessons.includes(index+1)){
+div.classList.add("completed");
+div.querySelectorAll("button").forEach(btn=>btn.disabled=true);
+}
+});
+}
+
+window.completeLesson = function(num){
+if(!completedLessons.includes(num)){
+completedLessons.push(num);
+localStorage.setItem("completedCSS", JSON.stringify(completedLessons));
+updateProgress();
+}
+}
+
+window.checkQuiz = function(){
+let score = 0;
+const answers = { q1:"color", q2:"margin" };
+
+for(let q in answers){
+const selected = document.querySelector(`input[name="${q}"]:checked`);
+if(selected && selected.value === answers[q]) score++;
+}
+
+const result = document.getElementById("quizResult");
+result.textContent = score === 2 ? "🎉 Perfect! 2/2" : "Try Again! " + score + "/2";
+result.style.color = score === 2 ? "green" : "red";
+}
+
+const blocks = document.querySelectorAll(".code-block");
+const dropArea = document.getElementById("dropArea3");
+
+blocks.forEach(block=>{
+block.addEventListener("dragstart", e=>{
+e.dataTransfer.setData("text", e.target.id);
+});
+});
+
+dropArea.addEventListener("dragover", e=>e.preventDefault());
+
+dropArea.addEventListener("drop", e=>{
+e.preventDefault();
+const id = e.dataTransfer.getData("text");
+dropArea.appendChild(document.getElementById(id));
+});
+
+window.checkDragLesson3 = function(){
+const correct = ["b1","b2","b3","b4"];
+const user = Array.from(dropArea.children).map(b=>b.id);
+const res = document.getElementById("dragResult3");
+
+if(JSON.stringify(correct) === JSON.stringify(user)){
+res.textContent = "✅ Correct!";
+res.style.color = "green";
+}else{
+res.textContent = "❌ Incorrect. Try again.";
+res.style.color = "red";
+}
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+updateProgress();
+});
+</script>
+
+</body>
+</html>

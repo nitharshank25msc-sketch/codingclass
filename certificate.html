@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificate | LearnHub</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    nav {
+      background: #4f47e6;
+      padding: 12px 20px;
+      text-align: right;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      margin: 30px auto;
+      background: #f9fafb;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+    }
+
+    h2 {
+      color: #4f46e5;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #4338ca;
+    }
+
+    /* Certificate Preview */
+    .certificate {
+      margin-top: 30px;
+      padding: 40px;
+      border: 4px solid #4f46e5;
+      border-radius: 12px;
+      background: #fffacd; /* light yellow */
+      display: none; /* hidden initially */
+    }
+    .certificate h1 {
+      color: #4f46e5;
+      font-size: 28px;
+    }
+    .certificate h2 {
+      font-size: 22px;
+      margin: 20px 0;
+    }
+    .certificate p {
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="profile.html">Profile</a>
+  </nav>
+
+  <div class="container">
+    <h2>Generate Your Certificate</h2>
+    <p>Enter your name to preview and download your certificate.</p>
+
+    <input type="text" id="studentName" placeholder="Enter your name" required />
+    <br>
+    <button onclick="showCertificate()">Preview Certificate</button>
+    <button onclick="generateCertificate()">Download Certificate</button>
+
+    <!-- Certificate Preview -->
+    <div id="certificatePreview" class="certificate">
+      <h1>Certificate of Completion</h1>
+      <p>This is proudly presented to</p>
+      <h2 id="certName">[Student Name]</h2>
+      <p>For successfully completing the course</p>
+      <p><b>LearnHub Web Development Training</b></p>
+      <p id="certDate"></p>
+      <p style="margin-top:40px;">__________________________</p>
+      <p>Signature</p>
+    </div>
+  </div>
+
+  <script>
+    function showCertificate() {
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+      document.getElementById("certName").innerText = name;
+      document.getElementById("certDate").innerText =
+        "Date: " + new Date().toLocaleDateString();
+      document.getElementById("certificatePreview").style.display = "block";
+    }
+
+    async function generateCertificate() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      const name = document.getElementById("studentName").value.trim();
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+
+      // Certificate design
+      doc.setFillColor(255, 255, 204);
+      doc.rect(10, 10, 190, 277, "F"); // background
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(28);
+      doc.text("Certificate of Completion", 105, 50, { align: "center" });
+
+      doc.setFontSize(16);
+      doc.setFont("helvetica", "normal");
+      doc.text("This is proudly presented to", 105, 80, { align: "center" });
+
+      doc.setFontSize(22);
+      doc.setFont("helvetica", "bold");
+      doc.text(name, 105, 100, { align: "center" });
+
+      doc.setFontSize(14);
+      doc.setFont("helvetica", "normal");
+      doc.text("For successfully completing the course", 105, 120, { align: "center" });
+      doc.text("LearnHub Web Development Training", 105, 135, { align: "center" });
+
+      doc.setFontSize(12);
+      doc.text("Date: " + new Date().toLocaleDateString(), 30, 250);
+      doc.text("Signature", 170, 250);
+
+      // Save PDF
+      doc.save(`${name}_certificate.pdf`);
+    }
+  </script>
+</body>
+</html>

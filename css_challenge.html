@@ -1,0 +1,116 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Mini Competition | LearnHub</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; background: #f9fafb; padding: 20px; }
+    h1 { color: #4f46e5; text-align: center; }
+    .quiz { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; margin:auto; }
+    .quiz button { background: #9333ea; color: white; border:none; padding:10px 16px; border-radius:6px; cursor:pointer; margin-top:10px; }
+    .quiz button:hover { background: #4f46e5; }
+    .result { font-weight: bold; margin-top: 15px; }
+    .timer { font-size: 1.2rem; color: #ef4444; font-weight: bold; margin-bottom: 15px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>CSS Mini Competition</h1>
+  <div class="quiz">
+    <div class="timer" id="timer">Time Left: 05:00</div>
+    <form id="quizForm">
+      <p>1. Which property changes text color?</p>
+      <label><input type="radio" name="q1" value="color"> color</label><br>
+      <label><input type="radio" name="q1" value="background"> background</label><br>
+      <label><input type="radio" name="q1" value="border"> border</label><br>
+
+      <p>2. Which selector targets an element with id "header"?</p>
+      <label><input type="radio" name="q2" value="#header"> #header</label><br>
+      <label><input type="radio" name="q2" value=".header"> .header</label><br>
+      <label><input type="radio" name="q2" value="header"> header</label><br>
+
+      <p>3. Which property adds spacing inside an element?</p>
+      <label><input type="radio" name="q3" value="padding"> padding</label><br>
+      <label><input type="radio" name="q3" value="margin"> margin</label><br>
+      <label><input type="radio" name="q3" value="border"> border</label><br>
+
+      <button type="button" id="submitBtn">Submit Quiz</button>
+      <button type="button" id="resetBtn">Reset Quiz</button>
+    </form>
+    <p class="result" id="quizResult"></p>
+  </div>
+
+  <script>
+    let totalTime = 5 * 60;
+    let timerInterval;
+
+    const quizForm = document.getElementById("quizForm");
+    const timerDisplay = document.getElementById("timer");
+    const quizResult = document.getElementById("quizResult");
+    const submitBtn = document.getElementById("submitBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function disableQuiz() {
+      quizForm.querySelectorAll("input, button").forEach(el => { if(el !== resetBtn) el.disabled = true; });
+    }
+
+    function enableQuiz() {
+      quizForm.querySelectorAll("input, button").forEach(el => el.disabled = false);
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+        timerDisplay.textContent = `Time Left: ${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+        totalTime--;
+        if(totalTime < 0){
+          clearInterval(timerInterval);
+          alert("Time's up! Quiz is over.");
+          disableQuiz();
+        }
+      }, 1000);
+    }
+
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){
+        alert("You switched tabs or minimized. Quiz discontinued!");
+        disableQuiz();
+        localStorage.setItem("cssTestDiscontinued", true);
+      }
+    });
+
+    window.onload = () => {
+      if(localStorage.getItem("cssTestDiscontinued")){
+        alert("You cannot resume this quiz. Tab switch detected previously.");
+        disableQuiz();
+      } else {
+        startTimer();
+      }
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const answers = { q1:"color", q2:"#header", q3:"padding" };
+      let score = 0;
+      for(let q in answers){
+        if(quizForm[q].value === answers[q]) score++;
+      }
+      quizResult.textContent = `You scored ${score}/3`;
+      quizResult.style.color = score===3 ? "green":"red";
+      disableQuiz();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if(confirm("Are you sure you want to reset the quiz?")){
+        localStorage.removeItem("cssTestDiscontinued");
+        quizForm.reset();
+        quizResult.textContent = "";
+        totalTime = 5*60;
+        startTimer();
+        enableQuiz();
+      }
+    });
+  </script>
+</body>
+</html>

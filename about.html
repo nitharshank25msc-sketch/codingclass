@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | LearnHub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9fafb;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+      color: white;
+      padding: 15px 30px;
+      display: flex;                   /* Flex layout */
+      justify-content: space-between;  /* Push nav to right */
+      align-items: center;             /* Vertically center */
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px;
+    }
+    h2 {
+      color: #4f46e5;
+      margin-bottom: 15px;
+    }
+    .section {
+      margin-bottom: 40px;
+    }
+
+    /* Team Section */
+    .team {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .member {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s;
+    }
+    .member:hover {
+      transform: translateY(-5px);
+    }
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #666;
+      background: #f1f1f1;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>About LearnHub</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="profile.html">Profile</a>
+      <a href="log.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="section">
+      <h2>Who We Are</h2>
+      <p>
+        LearnHub is an interactive e-learning platform designed to help students
+        learn HTML, CSS, and JavaScript step by step. Our goal is to make coding
+        fun, simple, and accessible for everyone.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Our Mission</h2>
+      <p>
+        To empower learners by providing high-quality courses with progress
+        tracking, quizzes, and certificates — enabling them to become confident
+        web developers.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Our Vision</h2>
+      <p>
+        To build a world where anyone can learn programming without barriers,
+        and to create a global community of lifelong learners.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>Meet the Team</h2>
+      <div class="team">
+        <div class="member">
+          <img src="https://via.placeholder.com/100" alt="Team Member">
+          <h3>Varuni</h3>
+          <p>Founder & Developer</p>
+        </div>
+        <div class="member">
+          <img src="https://via.placeholder.com/100" alt="Team Member">
+          <h3>Varsha</h3>
+          <p>UI/UX Designer</p>
+        </div>
+        <div class="member">
+          <img src="https://via.placeholder.com/100" alt="Team Member">
+          <h3>Nitharshan</h3>
+          <p>Content Creator</p>
+        </div>
+        <div class="member">
+          <img src="https://via.placeholder.com/100" alt="Team Member">
+          <h3>Kanishka</h3>
+          <p>Project Manager</p>
+        </div>
+        <div class="member">
+          <img src="https://via.placeholder.com/100" alt="Team Member">
+          <h3>Kanishkumaran Mylsamy</h3>
+          <p>Marketing Specialist</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
